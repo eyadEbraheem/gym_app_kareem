@@ -1,0 +1,734 @@
+{
+	"info": {
+		"_postman_id": "gym-app-api-collection",
+		"name": "Gym App API",
+		"description": "Complete API collection for Gym App backend",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Register User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"John Doe\",\n    \"email\": \"user@example.com\",\n    \"password\": \"password123\",\n    \"password_confirmation\": \"password123\",\n    \"role\": \"user\",\n    \"gender\": \"male\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/register",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "register"]
+						}
+					}
+				},
+				{
+					"name": "Register Coach",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Coach Smith\",\n    \"email\": \"coach@example.com\",\n    \"password\": \"password123\",\n    \"password_confirmation\": \"password123\",\n    \"role\": \"coach\",\n    \"gender\": \"male\",\n    \"bio\": \"Experienced fitness coach\",\n    \"specialization\": \"Weight Loss\",\n    \"experience_years\": 5,\n    \"certification\": \"NASM Certified\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/register",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "register"]
+						}
+					}
+				},
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"user@example.com\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "login"]
+						}
+					}
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/auth/logout",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "logout"]
+						}
+					}
+				},
+				{
+					"name": "Get Current User",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/auth/me",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "me"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "User Endpoints",
+			"item": [
+				{
+					"name": "Get Free Workout Plans",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/free-workout-plans",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "free-workout-plans"]
+						}
+					}
+				},
+				{
+					"name": "Get Free Diet Plans",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/free-diet-plans",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "free-diet-plans"]
+						}
+					}
+				},
+				{
+					"name": "Get Coaches",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/coaches",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "coaches"]
+						}
+					}
+				},
+				{
+					"name": "Upgrade to VIP",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"age\": 30,\n    \"height\": 175.5,\n    \"weight\": 80.0,\n    \"goal\": \"lose\",\n    \"activity_level\": \"moderate\",\n    \"allergies\": \"None\",\n    \"coach_id\": 2\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/user/upgrade-to-vip",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "upgrade-to-vip"]
+						}
+					}
+				},
+				{
+					"name": "Get Accepted Coach Plan",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/coach-plan",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user", "coach-plan"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Coach Endpoints",
+			"item": [
+				{
+					"name": "Get Pending VIP Requests",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{coach_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/coach/vip-requests",
+							"host": ["{{base_url}}"],
+							"path": ["api", "coach", "vip-requests"]
+						}
+					}
+				},
+				{
+					"name": "Accept VIP Request",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{coach_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"diet_plan\": {\n        \"title\": \"Weight Loss Diet Plan\",\n        \"description\": \"Custom diet plan for weight loss\",\n        \"content\": {\n            \"breakfast\": \"Oatmeal with fruits\",\n            \"lunch\": \"Grilled chicken with vegetables\",\n            \"dinner\": \"Salmon with quinoa\"\n        }\n    },\n    \"workout_plan\": {\n        \"title\": \"Weight Loss Workout Plan\",\n        \"description\": \"Custom workout plan for weight loss\",\n        \"content\": {\n            \"monday\": \"Cardio 30 min\",\n            \"tuesday\": \"Strength training\",\n            \"wednesday\": \"Rest\",\n            \"thursday\": \"HIIT\",\n            \"friday\": \"Full body workout\"\n        }\n    }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/coach/vip-requests/1/accept",
+							"host": ["{{base_url}}"],
+							"path": ["api", "coach", "vip-requests", "1", "accept"]
+						}
+					}
+				},
+				{
+					"name": "Decline VIP Request",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{coach_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/coach/vip-requests/1/decline",
+							"host": ["{{base_url}}"],
+							"path": ["api", "coach", "vip-requests", "1", "decline"]
+						}
+					}
+				},
+				{
+					"name": "Update Plan",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{coach_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Updated Plan Title\",\n    \"description\": \"Updated description\",\n    \"content\": {\n        \"updated\": \"content\"\n    }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/coach/plans/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "coach", "plans", "1"]
+						}
+					}
+				},
+				{
+					"name": "Regenerate Plan",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{coach_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Regenerated Plan\",\n    \"content\": {\n        \"new\": \"content\"\n    }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/coach/plans/1/regenerate",
+							"host": ["{{base_url}}"],
+							"path": ["api", "coach", "plans", "1", "regenerate"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Admin Endpoints",
+			"item": [
+				{
+					"name": "Get Pending Coaches",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/admin/pending-coaches",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "pending-coaches"]
+						}
+					}
+				},
+				{
+					"name": "Approve Coach",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/admin/coaches/2/approve",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "coaches", "2", "approve"]
+						}
+					}
+				},
+				{
+					"name": "Decline Coach",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/admin/coaches/2/decline",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "coaches", "2", "decline"]
+						}
+					}
+				},
+				{
+					"name": "Get Pending Posts",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/admin/pending-posts",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "pending-posts"]
+						}
+					}
+				},
+				{
+					"name": "Approve Post",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/admin/posts/1/approve",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "posts", "1", "approve"]
+						}
+					}
+				},
+				{
+					"name": "Decline Post",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/admin/posts/1/decline",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "posts", "1", "decline"]
+						}
+					}
+				},
+				{
+					"name": "Create Free Workout Plan",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Beginner Workout Plan\",\n    \"description\": \"A simple workout plan for beginners\",\n    \"content\": {\n        \"monday\": \"Cardio 20 min\",\n        \"tuesday\": \"Strength training\",\n        \"wednesday\": \"Rest\",\n        \"thursday\": \"Cardio 20 min\",\n        \"friday\": \"Full body workout\"\n    }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/admin/free-workout-plans",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "free-workout-plans"]
+						}
+					}
+				},
+				{
+					"name": "Create Free Diet Plan",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Balanced Diet Plan\",\n    \"description\": \"A balanced diet plan for everyone\",\n    \"content\": {\n        \"breakfast\": \"Oatmeal with fruits\",\n        \"lunch\": \"Grilled chicken with vegetables\",\n        \"dinner\": \"Salmon with quinoa\"\n    },\n    \"daily_calories\": 2000\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/admin/free-diet-plans",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "free-diet-plans"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Forum Endpoints",
+			"item": [
+				{
+					"name": "Create Post",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "My First Post",
+									"type": "text"
+								},
+								{
+									"key": "content",
+									"value": "This is my first post content",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/forum/posts",
+							"host": ["{{base_url}}"],
+							"path": ["api", "forum", "posts"]
+						}
+					}
+				},
+				{
+					"name": "Get All Posts",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/forum/posts",
+							"host": ["{{base_url}}"],
+							"path": ["api", "forum", "posts"]
+						}
+					}
+				},
+				{
+					"name": "Get Single Post",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/forum/posts/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "forum", "posts", "1"]
+						}
+					}
+				},
+				{
+					"name": "Create Comment",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"content\": \"Great post!\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/forum/posts/1/comments",
+							"host": ["{{base_url}}"],
+							"path": ["api", "forum", "posts", "1", "comments"]
+						}
+					}
+				},
+				{
+					"name": "Toggle Like",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/forum/posts/1/like",
+							"host": ["{{base_url}}"],
+							"path": ["api", "forum", "posts", "1", "like"]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		},
+		{
+			"key": "token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "admin_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "coach_token",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
+
